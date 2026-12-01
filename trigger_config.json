@@ -2,7 +2,6 @@
   "triggers": [
     {
       "type": "detect-ga-tag",
-      "defaultCronSchedule": "H * * * *",
       "versions": [
         {
           "version": "jdk8",
@@ -50,7 +49,6 @@
     },
     {
       "type": "detect-build-tag-for-github-release",
-      "defaultCronSchedule": "H 20 * * *",
       "versions": [
         {
           "version": "jdk8",
@@ -152,7 +150,6 @@
     },
     {
       "type": "weekly-head",
-      "defaultCronSchedule": "H 4 * * 0",
       "versions": [
         { "version": "jdk27", "enabled": false }
       ]
