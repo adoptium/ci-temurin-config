@@ -8,6 +8,9 @@
           "monitorRepo":     "https://github.com/adoptium/jdk8u.git",
           "gaTagPattern":    "^jdk8u[0-9]+-ga$",
           "buildTagPattern": "^jdk8u[0-9]+-b[0-9]+_adopt$",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
           "enabled": false
         },
         {
@@ -15,6 +18,9 @@
           "monitorRepo":     "https://github.com/adoptium/jdk11u.git",
           "gaTagPattern":    "^jdk-11(\\.[0-9]+)*-ga$",
           "buildTagPattern": "^jdk-11(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
           "enabled": false
         },
         {
@@ -22,6 +28,9 @@
           "monitorRepo":     "https://github.com/adoptium/jdk17u.git",
           "gaTagPattern":    "^jdk-17(\\.[0-9]+)*-ga$",
           "buildTagPattern": "^jdk-17(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
           "enabled": false
         },
         {
@@ -36,6 +45,9 @@
           "monitorRepo":     "https://github.com/adoptium/jdk27u.git",
           "gaTagPattern":    "^jdk-27(\\.[0-9]+)*-ga$",
           "buildTagPattern": "^jdk-27(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
           "enabled": false
         },
         {
@@ -43,6 +55,9 @@
           "monitorRepo":     "https://github.com/adoptium/jdk.git",
           "gaTagPattern":    "^jdk-28(\\.[0-9]+)*-ga$",
           "buildTagPattern": "^jdk-28(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
           "enabled": false
         }
       ]
@@ -58,10 +73,10 @@
           "publishNameMap":      "s/_adopt$/-ea/",
           "targetReleaseTagMap": "s/$/-beta/",
           "suppressTestingConditions": [
+            { "suppress": "TCK" },
             {
-              "param": "RELEASE_TYPE",
-              "value": "WEEKLY",
-              "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 }
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
             }
           ],
           "enabled": false
@@ -74,10 +89,10 @@
           "publishNameMap":      "s/_adopt$/-ea/",
           "targetReleaseTagMap": "s/$/-beta/",
           "suppressTestingConditions": [
+            { "suppress": "TCK" },
             {
-              "param": "RELEASE_TYPE",
-              "value": "WEEKLY",
-              "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 }
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
             }
           ],
           "enabled": false
@@ -90,10 +105,10 @@
           "publishNameMap":      "s/_adopt$/-ea/",
           "targetReleaseTagMap": "s/$/-beta/",
           "suppressTestingConditions": [
+            { "suppress": "TCK" },
             {
-              "param": "RELEASE_TYPE",
-              "value": "WEEKLY",
-              "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 }
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
             }
           ],
           "enabled": false
@@ -106,10 +121,10 @@
           "publishNameMap":      "s/_adopt$/-ea/",
           "targetReleaseTagMap": "s/$/-beta/",
           "suppressTestingConditions": [
+            { "suppress": "TCK" },
             {
-              "param": "RELEASE_TYPE",
-              "value": "WEEKLY",
-              "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 }
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
             }
           ],
           "enabled": false
@@ -122,10 +137,10 @@
           "publishNameMap":      "s/_adopt$/-ea/",
           "targetReleaseTagMap": "s/$/-beta/",
           "suppressTestingConditions": [
+            { "suppress": "TCK" },
             {
-              "param": "RELEASE_TYPE",
-              "value": "WEEKLY",
-              "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 }
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
             }
           ],
           "enabled": false
@@ -138,10 +153,10 @@
           "publishNameMap":      "s/_adopt$/-ea/",
           "targetReleaseTagMap": "s/$/-beta/",
           "suppressTestingConditions": [
+            { "suppress": "TCK" },
             {
-              "param": "RELEASE_TYPE",
-              "value": "WEEKLY",
-              "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 }
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
             }
           ],
           "enabled": false
@@ -151,7 +166,17 @@
     {
       "type": "weekly-head",
       "versions": [
-        { "version": "jdk27", "enabled": false }
+        {
+          "version": "jdk27",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" },
+            {
+              "match": { "window": { "event": "OPENJDK_RELEASE_DAY", "daysBefore": 0, "daysAfter": 7 } },
+              "suppress": "TESTS"
+            }
+          ],
+          "enabled": false
+        }
       ]
     }
   ]
