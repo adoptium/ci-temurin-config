@@ -3,6 +3,7 @@
   "ignore": [
     "**/*.groovy",
     "**/configurations/**",
-    "configurations/**"
+    "configurations/**",
+    "**/trigger_config.json"
   ]
 }
