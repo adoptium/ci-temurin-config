@@ -11,7 +11,7 @@
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk11",
@@ -21,7 +21,7 @@
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk17",
@@ -31,14 +31,14 @@
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk21",
           "monitorRepo":     "https://github.com/adoptium/jdk21u.git",
           "gaTagPattern":    "^jdk-21(\\.[0-9]+)*-ga$",
           "buildTagPattern": "^jdk-21(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk27",
@@ -48,7 +48,7 @@
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk28",
@@ -79,7 +79,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk11",
@@ -95,7 +95,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk17",
@@ -111,7 +111,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk21",
@@ -127,7 +127,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk25",
@@ -143,7 +143,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         },
         {
           "version": "jdk28",
@@ -159,7 +159,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         }
       ]
     },
@@ -175,7 +175,7 @@
               "suppress": "TESTS"
             }
           ],
-          "enabled": false
+          "enabled": true
         }
       ]
     }
