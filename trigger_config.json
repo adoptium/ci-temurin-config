@@ -11,6 +11,7 @@
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
+          "exclude_platforms": ["arm_linux"],
           "enabled": true
         },
         {
