@@ -114,21 +114,12 @@
     }
   },
   "targetConfigurations": [
-    "x86-64_mac",
-    "x64MacXL",
     "x86-64_linux",
-    "x64LinuxXL",
-    "x86-64_windows",
-    "x64WindowsXL",
-    "x86-32_windows",
+    "arm_linux",
     "ppc64_aix",
     "s390x_linux",
-    "s390xLinuxXL",
     "ppc64le_linux",
-    "ppc64leLinuxXL",
-    "arm_linux",
-    "aarch64_linux",
-    "aarch64LinuxXL"
+    "aarch64_linux"
   ],
   "openjdkVersion": "jdk15u",
   "enabled": false

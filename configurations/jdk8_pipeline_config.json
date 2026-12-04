@@ -166,7 +166,12 @@
     }
   },
   "targetConfigurations": [
-    "x86-64_linux"
+    "x86-64_linux",
+    "x86-64_alpine-linux",
+    "arm_linux",
+    "ppc64_aix",
+    "ppc64le_linux",
+    "aarch64_linux"
   ],
   "openjdkVersion": "jdk8u",
   "enabled": true

@@ -149,8 +149,15 @@
     }
   },
   "targetConfigurations": [
-    "x86-64_linux"
+    "x86-64_linux",
+    "x86-64_alpine-linux",
+    "aarch64_alpine-linux",
+    "ppc64_aix",
+    "s390x_linux",
+    "ppc64le_linux",
+    "aarch64_linux",
+    "riscv64_linux"
   ],
   "openjdkVersion": "jdk26u",
-  "enabled": true
+  "enabled": false
 }

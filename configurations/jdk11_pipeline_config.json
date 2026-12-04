@@ -221,7 +221,13 @@
     }
   },
   "targetConfigurations": [
-    "x86-64_linux"
+    "x86-64_linux",
+    "x86-64_alpine-linux",
+    "arm_linux",
+    "ppc64_aix",
+    "s390x_linux",
+    "ppc64le_linux",
+    "aarch64_linux"
   ],
   "openjdkVersion": "jdk11u",
   "enabled": true
