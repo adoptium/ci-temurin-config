@@ -1,2 +1,2 @@
 - secret_values:
-    - dockerCredential\s*:\s*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+    - bbb9fa70-a1de-4853-b564-5f02193329ac
