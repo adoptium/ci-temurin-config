@@ -2,6 +2,10 @@
   "triggers": [
     {
       "type": "detect-ga-tag",
+      "triggerParams": [
+        { "name": "BUILD_REF", "value": "master" },
+        { "name": "AQA_REF", "value": "master" }
+      ],
       "versions": [
         {
           "version": "jdk8",
@@ -60,6 +64,27 @@
             { "suppress": "TCK" }
           ],
           "enabled": false
+        }
+      ]
+    },
+    {
+      "type": "detect-ga-tag-aarch32",
+      "triggerParams": [
+        { "name": "BUILD_REF", "value": "master" },
+        { "name": "AQA_REF", "value": "master" }
+      ],
+      "versions": [
+        {
+          "version": "jdk8",
+          "monitorRepo":     "https://github.com/adoptium/aarch32-jdk8u.git",
+          "gaTagPattern":    "^jdk8u[0-9]+-ga-aarch32-[0-9]+$",
+          "buildTagPattern": "^jdk8u[0-9]+-b[0-9]+-aarch32-[0-9]+_adopt$",
+          "publishNameMap":  "s/-aarch32.*//",
+          "platforms":       ["arm_linux"],
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
+          "enabled": true
         }
       ]
     },

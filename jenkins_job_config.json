@@ -65,7 +65,8 @@
         ]
       },
       "triggers": [
-        { "type": "detect-ga-tag", "cronSchedule": "H * * * *" }
+        { "type": "detect-ga-tag", "cronSchedule": "H * * * *" },
+        { "type": "detect-ga-tag-aarch32", "cronSchedule": "H * * * *" }
       ]
     },
     {

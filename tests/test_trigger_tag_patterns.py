@@ -86,6 +86,13 @@ JDK8_BUILD = (["jdk8u492-b07_adopt"], ["jdk8u492-b07", "xjdk8u492-b07_adopt",
                                        "jdk8u492-b07_adopt-beta",
                                        "jdk8u492-ga"])
 
+JDK8_AARCH32_GA = (["jdk8u514-ga-aarch32-20261119"],
+                   ["xjdk8u514-ga-aarch32-20261119", "jdk8u514-ga",
+                    "jdk8u514-b01-aarch32-20261119_adopt"])
+JDK8_AARCH32_BUILD = (["jdk8u514-b01-aarch32-20261119_adopt"],
+                      ["jdk8u514-b01-aarch32-20261119", "jdk8u514-b01_adopt",
+                       "jdk8u514-ga-aarch32-20261119"])
+
 
 class TestConfigPatterns(unittest.TestCase):
     def test_config_has_patterns(self):
@@ -100,7 +107,10 @@ class TestConfigPatterns(unittest.TestCase):
                 continue
             num = major(version)
             if num == 8:
-                cases = {"gaTagPattern": JDK8_GA, "buildTagPattern": JDK8_BUILD}
+                if "aarch32" in ttype or "aarch32" in entry.get("monitorRepo", ""):
+                    cases = {"gaTagPattern": JDK8_AARCH32_GA, "buildTagPattern": JDK8_AARCH32_BUILD}
+                else:
+                    cases = {"gaTagPattern": JDK8_GA, "buildTagPattern": JDK8_BUILD}
             else:
                 cases = {"gaTagPattern": ga_cases(num),
                          "buildTagPattern": build_cases(num)}
