@@ -45,7 +45,7 @@
     "s390x_linux": {
       "os": "linux",
       "arch": "s390x",
-      "dockerImage": "rhel7_build_image",
+      "dockerImage": "localhost/rhel7_build_image",
       "configureArgs": "--enable-dtrace",
       "buildArgs": "--create-jre-image"
     },

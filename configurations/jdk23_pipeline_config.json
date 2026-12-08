@@ -48,7 +48,7 @@
     "s390x_linux": {
       "os": "linux",
       "arch": "s390x",
-      "dockerImage": "rhel7_build_image",
+      "dockerImage": "localhost/rhel7_build_image",
       "buildArgs": "--create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-11.3.0-Centos7.9.2009-b03"
     },
     "ppc64le_linux": {

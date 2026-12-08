@@ -60,7 +60,7 @@
     "s390x_linux": {
       "os": "linux",
       "arch": "s390x",
-      "dockerImage": "rhel7_build_image",
+      "dockerImage": "localhost/rhel7_build_image",
       "configureArgs": "--disable-headful --disable-ccache",
       "buildArgs": "--enable-sbom-strace"
     },
