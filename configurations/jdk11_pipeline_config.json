@@ -128,8 +128,7 @@
     "s390x_linux",
     "ppc64le_linux",
     "arm_linux",
-    "aarch64_linux",
-    "riscv64_linux"
+    "aarch64_linux"
   ],
   "openjdkVersion": "jdk11u",
   "enabled": true
