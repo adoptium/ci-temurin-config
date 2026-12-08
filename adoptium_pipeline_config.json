@@ -73,8 +73,8 @@
   "repository": {
     "url": "https://github.com/adoptium/ci-adoptium-pipelines.git",
     "branch": "main",
-    "buildRepoUrl": "https://github.com/adoptium/temurin-build.git",
-    "buildBranch": "master",
+    "buildRepoUrl": "https://github.com/andrew-m-leonard/openjdk-build.git",
+    "buildBranch": "new_arm",
     "aqaRepoUrl": "https://github.com/adoptium/aqa-tests.git",
     "aqaBranch": "master"
   }
