@@ -41,7 +41,7 @@ Top-level file read by the Launch pipeline (`Jenkinsfile.launch`) and the local 
 | `activeJdkVersions` | Array of `{ "version": "jdkNN", "enabled": true/false }` entries — controls which JDK versions the Launch pipeline fans out to |
 | `defaultBuildArgs` | Build args passed to every platform unless overridden (e.g. `"--create-jre-image --create-sbom"`) |
 | `defaultConfigureArgs` | OpenJDK `configure` args passed to every platform unless overridden |
-| `defaultVariant` | Variant string (`"temurin"`) used when variant-keyed config fields are resolved |
+| `defaultVariant` | Variant string (`"temurin"`) — the build variant this configuration repository is for |
 | `defaultScmReference` | Default SCM ref/tag — empty means use the version's default branch |
 | `configFilePrefix` / `configFileSuffix` | Template for locating per-version config files (e.g. `"configurations/"` + `"_pipeline_config.json"`) |
 | `repository.url` | `ci-adoptium-pipelines` repository URL |
@@ -57,8 +57,23 @@ Read by the Jenkins Job DSL seed job to configure generated pipeline jobs. Field
 |---|---|
 | `jenkinsfilePath` | Path to the Jenkinsfile within `ci-adoptium-pipelines` (e.g. `"ci/jenkins/Jenkinsfile.declarative"`) |
 | `pipelineTimeoutHours` | Global build timeout in hours |
+| `stageAgentLabels` | Map of stageId → Jenkins agent label template. Templates may use the placeholders `{os}`, `{arch}` and `{additionalNodeLabels}` (see below) |
 | `jobConfiguration.defaultParameters` | Default values for pipeline parameters (`VARIANT`, `CLEAN_WORKSPACE_AFTER_STAGE`, `RUN_TESTS`, `ENABLE_INSTALLERS`, `SIGN_ARTIFACTS`, `PUBLISH_ARTIFACTS`, `RUN_REPRODUCIBLE_COMPARE`) |
 | `jobConfiguration.logRotation` | Artifact and build retention policy (`daysToKeep`, `numToKeep`, `artifactDaysToKeep`, `artifactNumToKeep`) |
+
+**`stageAgentLabels` placeholders**:
+
+| Placeholder | Replaced with |
+|---|---|
+| `{os}` | The `sw.os.*` suffix for the platform's `os` (e.g. `linux`, `mac`) |
+| `{arch}` | The `hw.arch.*` suffix for the platform's `arch` (e.g. `x86` for `x64`, `aarch32` for `arm`) |
+| `{additionalNodeLabels}` | The platform's `additionalNodeLabels` from `jdkNN_pipeline_config.json` (e.g. `sw.tool.xcode.15_0_1`). If the platform has none, the placeholder and its adjacent `&&` are removed |
+
+`additionalNodeLabels` are only applied to stages whose template contains `{additionalNodeLabels}`. Currently only `020-build` does:
+
+```json
+"020-build": "ci.role.build&&sw.os.{os}&&hw.arch.{arch}&&{additionalNodeLabels}"
+```
 
 ### `configurations/jdkNN_pipeline_config.json`
 
@@ -78,45 +93,28 @@ One file per JDK version. Defines the platform build matrix for that version. To
 |---|---|---|
 | `os` | string | Target OS: `linux`, `mac`, `windows`, `aix`, `alpine-linux`, `solaris` |
 | `arch` | string | Target arch: `x64`, `aarch64`, `ppc64`, `ppc64le`, `s390x`, `arm`, `riscv64`, `x86-32`, `sparcv9` |
-| `additionalNodeLabels` | string or variant-map | Jenkins node label expression (or per-variant map) |
-| `dockerImage` | string or variant-map | Docker image name for containerised builds |
+| `additionalNodeLabels` | string | Jenkins node label expression, added to stage agent labels via the `{additionalNodeLabels}` placeholder |
+| `dockerImage` | string | Docker image name for containerised builds |
 | `dockerRegistry` | string | Docker registry URL (e.g. `https://adoptium.azurecr.io`) |
 | `dockerCredential` | string | Jenkins credentials ID for the registry |
 | `dockerArgs` | string | Extra arguments passed to `docker run` (e.g. `"--platform linux/riscv64"`) |
-| `dockerFile` | string or variant-map | Path to a Dockerfile override |
+| `dockerFile` | string | Path to a Dockerfile override |
 | `crossCompile` | string | Cross-compile host arch or emulator (e.g. `"x64"`, `"qemustatic"`) |
-| `configureArgs` | string or variant-map | Arguments appended to OpenJDK `configure` |
-| `buildArgs` | string or variant-map | Arguments passed to `make-adopt-build-farm.sh` / `020-build.sh` |
-| `test` | string or object | `"default"` for the standard suite; an object with release-type keys (`nightly`, `weekly`, `release`) for selective suites |
-| `additionalTestLabels` | string or variant-map | AQA test node label expressions |
-| `additionalTestParams` | variant-map of objects | Extra AQA parameters per variant (e.g. `{ "temurin": { "CLOUD_PROVIDER": "azure" } }`) |
+| `configureArgs` | string | Arguments appended to OpenJDK `configure` |
+| `buildArgs` | string | Arguments passed to `make-adopt-build-farm.sh` / `020-build.sh` |
 | `cleanWorkspaceAfterBuild` | bool | Clean the workspace after Build stage (useful for space-constrained nodes) |
 
-**Variant-keyed fields**: many fields accept either a plain string (applied to all variants) or an object keyed by variant name (e.g. `"temurin"`, `"openj9"`, `"hotspot"`) to allow per-variant overrides:
-
-```json
-"configureArgs": {
-    "temurin": "--enable-dtrace",
-    "openj9": "--enable-dtrace --enable-jitserver"
-}
-```
+**Flat values only**: this repository holds the configuration for a single variant (`temurin`), so every property is a plain `"property": value` pair. Variant-keyed maps such as `{ "temurin": "...", "openj9": "..." }` are not supported and the pipeline fails with an error if one is found. To convert legacy Groovy configs, run `tools/migrate-groovy-pipeline-configs.py --variant temurin` from `ci-adoptium-pipelines`.
 
 **Example — a modern LTS platform entry:**
 
 ```json
-"aarch64Linux": {
+"aarch64_linux": {
     "os": "linux",
     "arch": "aarch64",
     "dockerImage": "adoptopenjdk/centos7_build_image",
-    "configureArgs": {
-        "temurin": "--enable-dtrace --with-jobs=4"
-    },
-    "buildArgs": {
-        "temurin": "--create-jre-image --create-sbom --enable-sbom-strace --use-adoptium-devkit gcc-11.3.0-Centos7.6.1810-b04"
-    },
-    "test": {
-        "weekly": ["sanity.openjdk", "extended.functional", "extended.openjdk"]
-    }
+    "configureArgs": "--enable-dtrace --with-jobs=4",
+    "buildArgs": "--create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-14.2.0-Centos7.6.1810-b01"
 }
 ```
 

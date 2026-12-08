@@ -6,110 +6,73 @@
       "arch": "x64",
       "additionalNodeLabels": "sw.os.mac.10_14",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "x86-64_linux": {
       "os": "linux",
       "arch": "x64",
-      "dockerImage": {
-        "temurin": "adoptopenjdk/centos6_build_image",
-        "openj9": "adoptopenjdk/centos7_build_image"
-      },
-      "dockerFile": {
-        "openj9": "pipelines/build/dockerFiles/cuda.dockerfile"
-      },
-      "configureArgs": {
-        "openj9": "--enable-dtrace --enable-jitserver",
-        "temurin": "--enable-dtrace"
-      },
-      "buildArgs": {
-        "temurin": "--create-source-archive --create-jre-image"
-      }
+      "dockerImage": "adoptopenjdk/centos6_build_image",
+      "configureArgs": "--enable-dtrace",
+      "buildArgs": "--create-source-archive --create-jre-image"
     },
     "x86-64_alpine-linux": {
       "os": "alpine-linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/alpine3_build_image",
       "configureArgs": "--enable-headless-only=yes",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "aarch64_alpine-linux": {
       "os": "alpine-linux",
       "arch": "aarch64",
       "dockerImage": "adoptopenjdk/alpine3_build_image",
       "configureArgs": "--enable-headless-only=yes",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "x86-64_windows": {
       "os": "windows",
       "arch": "x64",
       "additionalNodeLabels": "sw.os.windows.2012&&sw.tool.vs.2019",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "x86-32_windows": {
       "os": "windows",
       "arch": "x86-32",
       "additionalNodeLabels": "sw.os.windows.2012&&sw.tool.vs.2019",
-      "buildArgs": {
-        "temurin": "--jvm-variant client,server --create-jre-image"
-      }
+      "buildArgs": "--jvm-variant client,server --create-jre-image"
     },
     "ppc64_aix": {
       "os": "aix",
       "arch": "ppc64",
-      "additionalNodeLabels": {
-        "temurin": "sw.tool.xlc.16&&sw.os.aix.7_2",
-        "openj9": "sw.tool.xlc.16&&sw.os.aix.7_1"
-      },
+      "additionalNodeLabels": "sw.tool.xlc.16&&sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "s390x_linux": {
       "os": "linux",
       "arch": "s390x",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "ppc64le_linux": {
       "os": "linux",
       "arch": "ppc64le",
       "dockerImage": "adoptopenjdk/centos7_build_image",
-      "configureArgs": {
-        "temurin": "--enable-dtrace",
-        "openj9": "--enable-dtrace --enable-jitserver"
-      },
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "configureArgs": "--enable-dtrace",
+      "buildArgs": "--create-jre-image"
     },
     "aarch64_linux": {
       "os": "linux",
       "arch": "aarch64",
       "dockerImage": "adoptopenjdk/centos7_build_image",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "aarch64_mac": {
       "os": "mac",
       "arch": "aarch64",
       "additionalNodeLabels": "sw.os.mac.11",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "arm_linux": {
       "os": "linux",
@@ -118,9 +81,7 @@
       "dockerImage": "adoptopenjdk/ubuntu1604_build_image",
       "dockerArgs": "--platform linux/arm/v7",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "riscv64_linux": {
       "os": "linux",
@@ -129,29 +90,31 @@
       "dockerImage": "adoptopenjdk/ubuntu2004_build_image:linux-riscv64",
       "dockerArgs": "--platform linux/riscv64",
       "configureArgs": "--enable-headless-only=yes --enable-dtrace",
-      "buildArgs": {
-        "temurin": "--create-jre-image"
-      }
+      "buildArgs": "--create-jre-image"
     },
     "aarch64_windows": {
       "os": "windows",
       "arch": "aarch64",
       "crossCompile": "x64",
       "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2019",
-      "buildArgs": {
-        "temurin": "--create-jre-image --cross-compile"
-      }
+      "buildArgs": "--create-jre-image --cross-compile"
     }
   },
   "targetConfigurations": [
+    "x86-64_mac",
     "x86-64_linux",
     "x86-64_alpine-linux",
     "aarch64_alpine-linux",
+    "x86-64_windows",
+    "x86-32_windows",
     "ppc64_aix",
     "s390x_linux",
     "ppc64le_linux",
     "aarch64_linux",
-    "riscv64_linux"
+    "aarch64_mac",
+    "arm_linux",
+    "riscv64_linux",
+    "aarch64_windows"
   ],
   "openjdkVersion": "jdk19u",
   "enabled": false

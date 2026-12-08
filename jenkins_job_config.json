@@ -2,10 +2,10 @@
   "pipelineBaseFolder": "Adoptium_Pipelines",
   "jenkinsfilePath": "ci/jenkins/Jenkinsfile.declarative",
   "pipelineTimeoutHours": 25,
-  "stageAgentLabels": {
+   "stageAgentLabels": {
     "__any__": "ci.role.worker",
     "010-initialize": "ci.role.worker",
-    "020-build": "ci.role.build&&sw.os.{os}&&hw.arch.{arch}",
+    "020-build": "ci.role.build&&sw.os.{os}&&hw.arch.{arch}&&{additionalNodeLabels}",
     "030-internal-code-sign": "eclipse-codesign",
     "040-assemble-images": "ci.role.build&&sw.os.{os}&&hw.arch.{arch}",
     "060-post-build-code-sign": "ci.role.worker",
@@ -18,6 +18,7 @@
     "130-smoke-tests": "ci.role.test&&sw.os.{os}&&hw.arch.{arch}",
     "140-aqa-tests": "ci.role.test&&hw.arch.{arch}",
     "150-tck-tests": "ci.role.test&&hw.arch.{arch}",
+    "180-create-api-metadata": "ci.role.worker",
     "190-publish": "ci.role.worker",
     "200-reproducible-compare": "ci.role.test.repro&&sw.os.{os}&&hw.arch.{arch}"
   },

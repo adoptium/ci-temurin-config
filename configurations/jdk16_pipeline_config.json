@@ -9,18 +9,7 @@
     },
     "x86-64_linux": {
       "os": "linux",
-      "arch": "x64",
-      "dockerImage": {
-        "hotspot": "adoptopenjdk/centos6_build_image",
-        "openj9": "adoptopenjdk/centos7_build_image"
-      },
-      "dockerFile": {
-        "openj9": "pipelines/build/dockerFiles/cuda.dockerfile"
-      },
-      "configureArgs": {
-        "openj9": "--enable-dtrace --enable-jitserver",
-        "hotspot": "--enable-dtrace"
-      }
+      "arch": "x64"
     },
     "x86-64_alpine-linux": {
       "os": "alpine-linux",
@@ -42,18 +31,11 @@
     "x86-32_windows": {
       "os": "windows",
       "arch": "x86-32",
-      "additionalNodeLabels": "sw.os.windows.2012&&sw.tool.vs.2017",
-      "buildArgs": {
-        "hotspot": "--jvm-variant client,server"
-      }
+      "additionalNodeLabels": "sw.os.windows.2012&&sw.tool.vs.2017"
     },
     "ppc64_aix": {
       "os": "aix",
       "arch": "ppc64",
-      "additionalNodeLabels": {
-        "hotspot": "sw.tool.xlc.16&&sw.os.aix.7_1",
-        "openj9": "sw.tool.xlc.16&&sw.os.aix.7_1"
-      },
       "cleanWorkspaceAfterBuild": true
     },
     "s390x_linux": {
@@ -64,11 +46,7 @@
     "ppc64le_linux": {
       "os": "linux",
       "arch": "ppc64le",
-      "additionalNodeLabels": "sw.os.centos.7",
-      "configureArgs": {
-        "hotspot": "--enable-dtrace",
-        "openj9": "--enable-dtrace --enable-jitserver"
-      }
+      "additionalNodeLabels": "sw.os.centos.7"
     },
     "aarch64_linux": {
       "os": "linux",
@@ -84,14 +62,17 @@
     }
   },
   "targetConfigurations": [
+    "x86-64_mac",
     "x86-64_linux",
     "x86-64_alpine-linux",
-    "arm_linux",
+    "aarch64_alpine-linux",
+    "x86-64_windows",
+    "x86-32_windows",
     "ppc64_aix",
     "s390x_linux",
     "ppc64le_linux",
     "aarch64_linux",
-    "riscv64_linux"
+    "arm_linux"
   ],
   "openjdkVersion": "jdk16u",
   "enabled": false
