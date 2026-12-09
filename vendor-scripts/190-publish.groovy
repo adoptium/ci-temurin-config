@@ -52,16 +52,7 @@ int call(Map config) {
     // RELEASE: true only for RELEASE builds
     boolean release = (releaseType == 'RELEASE')
 
-    // ⚠️  TEMPORARY SAFETY OVERRIDE — DRY_RUN is hard-coded to true until the new
-    // pipeline has been fully validated.  Remove this line and restore the original
-    // logic below once confirmed safe:
-    //   boolean dryRun = (releaseType == 'RELEASE')
-    boolean dryRun = true
-    echo '╔══════════════════════════════════════════════════════════════════╗'
-    echo '║  WARNING: DRY_RUN is hard-coded TRUE in 190-publish.groovy.      ║'
-    echo '║  No artifacts will actually be published.                        ║'
-    echo '║  Remove the override once the new pipeline is fully validated.   ║'
-    echo '╚══════════════════════════════════════════════════════════════════╝'
+    boolean dryRun = (releaseType == 'RELEASE')
 
     // TIMESTAMP: current UTC date in the format expected by the publish job
     String timestamp = new Date().format('yyyy-MM-dd-HH-mm', TimeZone.getTimeZone('UTC'))
