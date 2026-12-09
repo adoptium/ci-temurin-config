@@ -242,8 +242,14 @@ extract_jdk() {
 	fi
 
 	# The tarball expands to a single top-level directory
-	local top_dir
-	top_dir=$(find "${extract_dir}" -maxdepth 1 -mindepth 1 -type d | head -n 1)
+	# (avoid find -maxdepth/-mindepth: not supported by AIX find)
+	local top_dir="" entry
+	for entry in "${extract_dir}"/*; do
+		if [[ -d "${entry}" ]]; then
+			top_dir="${entry}"
+			break
+		fi
+	done
 
 	if [[ -z "${top_dir}" ]]; then
 		log_error "Could not find extracted JDK directory under ${extract_dir}"
