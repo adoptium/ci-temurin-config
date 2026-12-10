@@ -132,6 +132,25 @@ int call(Map config) {
     }
 
     echo '✅ Publish job completed successfully'
+
+    if (release) {
+        String jenkinsUrl = env.JENKINS_URL ? "${env.JENKINS_URL.replaceAll('/+$', '')}/" : ''
+        String encodedTag = URLEncoder.encode(tag, 'UTF-8')
+        String encodedJobName = URLEncoder.encode(upstreamJobName, 'UTF-8')
+        String encodedArtifactsToCopy = URLEncoder.encode(artifactsToCopy, 'UTF-8')
+        String releaseToolUrl = "${jenkinsUrl}job/build-scripts/job/release/job/refactor_openjdk_release_tool/parambuild?" +
+            "DRY_RUN=false" +
+            "&RELEASE=${release}" +
+            "&VERSION=${version}" +
+            "&UPSTREAM_JOB_NAME=${encodedJobName}" +
+            "&UPSTREAM_JOB_NUMBER=${upstreamJobNumber}" +
+            "&TAG=${encodedTag}" +
+            "&ARTIFACTS_TO_COPY=${encodedArtifactsToCopy}"
+
+        String link = "<a href='${releaseToolUrl}'>RELEASE Publish ${tag}</a>"
+        currentBuild.description = (currentBuild.description ?: '') + "<br>${link}"
+    }
+
     return 0
 }
 
