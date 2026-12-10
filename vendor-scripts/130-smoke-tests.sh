@@ -170,18 +170,14 @@ main() {
 	export BUILD_LIST="${BUILD_LIST}"
 	export TEST_JDK_HOME="${test_jdk_home}"
 
-	# Diagnostics: TKG sets JAVA_HOME=TEST_JDK_HOME and runs ant, which launches
-	# ${JAVA_HOME}/bin/java.  A NoSuchFieldError (e.g. isStaticMain) here means a
-	# launcher/libjli from a different JDK is being picked up.
-	log_info "Diagnostics before 'make compile':"
-	log_info "  PATH            : ${PATH}"
-	log_info "  JAVA_HOME       : ${JAVA_HOME:-<unset>}"
-	log_info "  LD_LIBRARY_PATH : ${LD_LIBRARY_PATH:-<unset>}"
-	log_info "  ANT_HOME        : ${ANT_HOME:-<unset>}"
-	log_info "  ant             : $(command -v ant || echo '<not found>')"
-	log_info "  java on PATH    : $(command -v java || echo '<not found>')"
-	"${test_jdk_home}/bin/java" -version 2>&1 || log_warn "TEST_JDK_HOME java -version failed"
-	ls -la "${HOME}/.antrc" "${HOME}/.ant/ant.conf" /etc/ant.conf /etc/antrc 2>&1 || true
+	# Build images (e.g. alpine3_build_image) export LD_LIBRARY_PATH pointing at
+	# a boot JDK (/usr/lib/jvm/jdk25/lib[/server]).  That makes the JDK under test
+	# load the boot JDK's libjvm/libjli, which fails with
+	# "NoSuchFieldError: isStaticMain".  The tests must only use TEST_JDK_HOME.
+	if [[ -n "${LD_LIBRARY_PATH:-}" ]]; then
+		log_info "Unsetting LD_LIBRARY_PATH (was: ${LD_LIBRARY_PATH})"
+		unset LD_LIBRARY_PATH
+	fi
 
 	make compile
 
