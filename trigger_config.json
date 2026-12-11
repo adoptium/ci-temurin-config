@@ -46,6 +46,16 @@
           "enabled": true
         },
         {
+          "version": "jdk25",
+          "monitorRepo":     "https://github.com/adoptium/jdk25u.git",
+          "gaTagPattern":    "^jdk-25(\\.[0-9]+)*-ga$",
+          "buildTagPattern": "^jdk-25(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
+          "enabled": true
+        },
+        {
           "version": "jdk27",
           "monitorRepo":     "https://github.com/adoptium/jdk27u.git",
           "gaTagPattern":    "^jdk-27(\\.[0-9]+)*-ga$",

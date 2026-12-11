@@ -150,7 +150,10 @@ main() {
 	local all_remote_tags
 	all_remote_tags=$(git ls-remote --tags "${monitor_repo}") || true
 
-	# Step 3 — find the mirror build tag at that commit SHA or matching buildTagPattern
+	# Step 3 — find the upstream build tag sitting on the same commit as the GA tag
+	# (e.g. GA "jdk8u514-ga-aarch32-20261119" and "jdk8u514-b01-aarch32-20261119"
+	# are on the same commit), then the mirror tag is that tag plus "_adopt"
+	# (e.g. "jdk8u514-b01-aarch32-20261119_adopt"), which must exist on monitorRepo.
 	local tags_at_commit
 	tags_at_commit=$(echo "${all_remote_tags}" |
 		grep "${ga_commit_sha}" |
@@ -164,20 +167,31 @@ main() {
 			tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||') || true
 	fi
 
-	local scm_ref
-	scm_ref=$(printf '%s\n' "${tags_at_commit}" | grep -E "${build_tag_pattern}" | head -1 | tr -d '\n') || true
+	# Upstream build tag pattern = buildTagPattern without the "_adopt" suffix
+	local upstream_tag_pattern
+	upstream_tag_pattern="${build_tag_pattern%_adopt\$}\$"
 
-	if [ -z "${scm_ref}" ]; then
-		log_info "Looking for mirror build tag matching '${build_tag_pattern}' across all tags..."
-		scm_ref=$(printf '%s\n' "${all_remote_tags}" |
+	local upstream_build_tag
+	upstream_build_tag=$(printf '%s\n' "${tags_at_commit}" | grep -E "${upstream_tag_pattern}" | sort -V -r | head -1 | tr -d '\n') || true
+
+	local scm_ref=""
+	if [ -z "${upstream_build_tag}" ]; then
+		log_warn "No upstream build tag matching '${upstream_tag_pattern}' found at GA commit ${ga_commit_sha}"
+	else
+		log_info "Upstream build tag at GA commit: ${upstream_build_tag}"
+		local candidate="${upstream_build_tag}_adopt"
+		if printf '%s\n' "${all_remote_tags}" |
 			grep -v '\^{}' |
 			tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||' |
-			grep -E "${build_tag_pattern}" |
-			sort -V -r | head -1 | tr -d '\n') || true
+			grep -qxF "${candidate}"; then
+			scm_ref="${candidate}"
+		else
+			log_warn "Mirror tag ${candidate} does not exist on ${monitor_repo}"
+		fi
 	fi
 
 	if [ -z "${scm_ref}" ]; then
-		log_warn "No mirror build tag matching '${build_tag_pattern}' found"
+		log_warn "No mirror build tag matching '${build_tag_pattern}' found for GA tag ${latest_ga_tag}"
 		${TRIGGER_UTILS} write-trigger-result "${TARGET_DIR}" \
 			"detected=false" "shouldTrigger=false" "scmRef=" \
 			"releaseType=RELEASE" "dedupBuildType=NOT_ALREADY_BUILT"
