@@ -194,7 +194,7 @@ main() {
 		if printf '%s\n' "${all_remote_tags}" |
 			grep -v '\^{}' |
 			tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||' |
-			grep -qxF "${candidate}"; then
+			grep -xF -- "${candidate}" >/dev/null; then
 			scm_ref="${candidate}"
 		else
 			log_warn "Mirror tag ${candidate} does not exist on ${monitor_repo}"
