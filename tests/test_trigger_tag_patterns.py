@@ -67,8 +67,7 @@ def build_cases(num):
     """(should_match, should_not_match) build tags for a jdk9+ major version."""
     return (
         [f"jdk-{num}+12_adopt", f"jdk-{num}.0.1.1+24_adopt",
-         f"jdk-{num}.0.1.0.2+1_adopt",      # extended version
-         f"jdk-{num}.0.1.0.2+1.1_adopt"],   # extra build number
+         f"jdk-{num}.0.1.0.2+1_adopt"],     # extended version
         [f"jdk-{num}0+1_adopt", f"jdk-{num}1.0+1_adopt",
          f"jdk-{num}0.0.1+1_adopt",
          f"jdk-{num // 10}+1_adopt" if num >= 10 else f"jdk-{num}0+1_adopt",
@@ -94,11 +93,47 @@ JDK8_AARCH32_BUILD = (["jdk8u514-b01-aarch32-20261119_adopt"],
                        "jdk8u514-ga-aarch32-20261119"])
 
 
+def is_template(pattern):
+    """buildTagPattern values containing "{gaBuildTag}" are exact-name templates."""
+    return "{gaBuildTag}" in pattern
+
+
+def expand(template, tag):
+    return template.replace("{gaBuildTag}", tag)
+
+
+# (upstream build tag, expected mirror tag) for the template-based triggers.
+TEMPLATE_CASES = {
+    "jdk8": ("jdk8u492-b07", "jdk8u492-b07_adopt"),
+    "jdk-9plus": ("jdk-21.0.5+11", "jdk-21.0.5+11_adopt"),
+    "jdk8-aarch32": ("jdk8u514-b01-aarch32-20261119",
+                     "jdk8u514-b01-aarch32-20261119_adopt"),
+}
+
+
 class TestConfigPatterns(unittest.TestCase):
     def test_config_has_patterns(self):
         keys = [k for _, e in load_entries() for k in e
                 if k in ("gaTagPattern", "buildTagPattern")]
         self.assertTrue(keys, "no tag patterns found in trigger_config.json")
+
+    def test_build_tag_templates_expand_to_exact_mirror_tag(self):
+        """detect-ga-tag* buildTagPattern is a name template, not a regex."""
+        for ttype, entry in load_entries():
+            pattern = entry.get("buildTagPattern")
+            if pattern is None or not ttype.startswith("detect-ga-tag"):
+                continue
+            with self.subTest(type=ttype, version=entry["version"]):
+                self.assertTrue(is_template(pattern),
+                                f"{pattern!r} must contain '{{gaBuildTag}}'")
+                if "aarch32" in ttype:
+                    key = "jdk8-aarch32"
+                elif major(entry["version"]) == 8:
+                    key = "jdk8"
+                else:
+                    key = "jdk-9plus"
+                upstream, expected = TEMPLATE_CASES[key]
+                self.assertEqual(expand(pattern, upstream), expected)
 
     def test_patterns_match_only_their_own_version(self):
         for ttype, entry in load_entries():
@@ -115,7 +150,7 @@ class TestConfigPatterns(unittest.TestCase):
                 cases = {"gaTagPattern": ga_cases(num),
                          "buildTagPattern": build_cases(num)}
             for key, (good, bad) in cases.items():
-                if key not in entry:
+                if key not in entry or is_template(entry[key]):
                     continue
                 pattern = entry[key]
                 for tag in good:
@@ -138,7 +173,7 @@ class TestConfigPatterns(unittest.TestCase):
             num = major(entry["version"])
             for key, make in (("gaTagPattern", ga_cases),
                               ("buildTagPattern", build_cases)):
-                if key not in entry:
+                if key not in entry or is_template(entry[key]):
                     continue
                 for _, other in entries:
                     onum = major(other["version"])

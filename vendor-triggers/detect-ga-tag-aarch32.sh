@@ -16,9 +16,10 @@
 #
 # Vendor trigger script for aarch32-jdk8u GA tag detection.
 # Detects the latest GA tag on monitorRepo matching gaTagPattern (e.g.
-# "jdk8u514-ga-aarch32-20261119"), resolves the commit SHA, finds the
-# corresponding mirror build tag matching buildTagPattern (e.g.
-# "jdk8u514-b01-aarch32-20261119_adopt"), maps it to publishName via
+# "jdk8u514-ga-aarch32-20261119"), resolves the commit SHA, finds the upstream
+# build tag on the same commit (e.g. "jdk8u514-b01-aarch32-20261119"), expands
+# buildTagPattern with it to get the exact mirror build tag (e.g.
+# "{gaBuildTag}_adopt" -> "jdk8u514-b01-aarch32-20261119_adopt"), maps it to publishName via
 # publishNameMap (e.g. "s/-aarch32.*//" -> "jdk8u514-b01"), and writes
 # the result to $TARGET_DIR/trigger-result.json.
 #
@@ -37,7 +38,9 @@
 #   monitorRepo      (required) — git repo to watch for GA tags (e.g. https://github.com/adoptium/aarch32-jdk8u.git)
 #   version          (required) — JDK version string, e.g. "jdk8"
 #   gaTagPattern     (optional) — ERE regex to match GA tags (e.g. "^jdk8u[0-9]+-ga-aarch32-[0-9]+$")
-#   buildTagPattern  (optional) — ERE regex to match mirror build tag (e.g. "^jdk8u[0-9]+-b[0-9]+-aarch32-[0-9]+_adopt$")
+#   buildTagPattern  (optional) — exact mirror build tag name template containing "{gaBuildTag}",
+#                                  replaced by the upstream build tag; not a regex.
+#                                  default: "{gaBuildTag}_adopt"
 #   publishNameMap   (optional) — sed expression to map tag to publish name (e.g. "s/-aarch32.*//")
 #
 # Outputs $TARGET_DIR/trigger-result.json:
@@ -88,13 +91,19 @@ main() {
 		log_info "Using default gaTagPattern: ${ga_tag_pattern}"
 	fi
 
+	local tag_placeholder='{gaBuildTag}'
 	local build_tag_pattern
 	if build_tag_pattern=$(get_config_value "${cfg}" ".buildTagPattern" 2>/dev/null) &&
 		[ -n "${build_tag_pattern}" ]; then
 		log_info "Using configured buildTagPattern: ${build_tag_pattern}"
 	else
-		build_tag_pattern="^jdk8u[0-9]+-b[0-9]+-aarch32-[0-9]+_adopt$"
+		build_tag_pattern="${tag_placeholder}_adopt"
 		log_info "Using default buildTagPattern: ${build_tag_pattern}"
+	fi
+
+	if [[ "${build_tag_pattern}" != *"${tag_placeholder}"* ]]; then
+		log_error "buildTagPattern '${build_tag_pattern}' must contain the '${tag_placeholder}' placeholder"
+		return 1
 	fi
 
 	local publish_name_map
@@ -152,8 +161,9 @@ main() {
 
 	# Step 3 — find the upstream build tag sitting on the same commit as the GA tag
 	# (e.g. GA "jdk8u514-ga-aarch32-20261119" and "jdk8u514-b01-aarch32-20261119"
-	# are on the same commit), then the mirror tag is that tag plus "_adopt"
-	# (e.g. "jdk8u514-b01-aarch32-20261119_adopt"), which must exist on monitorRepo.
+	# are on the same commit), then expand buildTagPattern with it to get the
+	# exact mirror tag (e.g. "jdk8u514-b01-aarch32-20261119_adopt"), which must
+	# exist on monitorRepo.
 	local tags_at_commit
 	tags_at_commit=$(echo "${all_remote_tags}" |
 		grep "${ga_commit_sha}" |
@@ -167,9 +177,10 @@ main() {
 			tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||') || true
 	fi
 
-	# Upstream build tag pattern = buildTagPattern without the "_adopt" suffix
+	# Upstream build tag = GA tag with "-ga-" replaced by "-b<N>-"
+	# e.g. jdk8u514-ga-aarch32-20261119 -> ^jdk8u514-b[0-9]+-aarch32-20261119$
 	local upstream_tag_pattern
-	upstream_tag_pattern="${build_tag_pattern%_adopt\$}\$"
+	upstream_tag_pattern="^${latest_ga_tag%%-ga-*}-b[0-9]+-${latest_ga_tag#*-ga-}\$"
 
 	local upstream_build_tag
 	upstream_build_tag=$(printf '%s\n' "${tags_at_commit}" | grep -E "${upstream_tag_pattern}" | sort -V -r | head -1 | tr -d '\n') || true
@@ -179,7 +190,7 @@ main() {
 		log_warn "No upstream build tag matching '${upstream_tag_pattern}' found at GA commit ${ga_commit_sha}"
 	else
 		log_info "Upstream build tag at GA commit: ${upstream_build_tag}"
-		local candidate="${upstream_build_tag}_adopt"
+		local candidate="${build_tag_pattern//"${tag_placeholder}"/${upstream_build_tag}}"
 		if printf '%s\n' "${all_remote_tags}" |
 			grep -v '\^{}' |
 			tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||' |
@@ -191,7 +202,7 @@ main() {
 	fi
 
 	if [ -z "${scm_ref}" ]; then
-		log_warn "No mirror build tag matching '${build_tag_pattern}' found for GA tag ${latest_ga_tag}"
+		log_warn "No mirror build tag found for GA tag ${latest_ga_tag}"
 		${TRIGGER_UTILS} write-trigger-result "${TARGET_DIR}" \
 			"detected=false" "shouldTrigger=false" "scmRef=" \
 			"releaseType=RELEASE" "dedupBuildType=NOT_ALREADY_BUILT"
