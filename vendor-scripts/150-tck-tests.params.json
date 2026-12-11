@@ -1,6 +1,6 @@
 {
   "stageId": "150-tck-tests",
-  "stageDisabled": true,
+  "stageDisabled": false,
   "stageTimeoutMinutes": 30,
   "stageCondition": [
     { "param": "RUN_TESTS",    "value": true },
