@@ -5,75 +5,39 @@
       "os": "mac",
       "arch": "x64",
       "additionalNodeLabels": "sw.tool.xcode.15_0_1",
-      "configureArgs": {
-        "openj9": "--enable-dtrace=auto --with-cmake",
-        "temurin": "--enable-dtrace=auto --disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": ""
-      }
+      "configureArgs": "--enable-dtrace=auto --disable-ccache",
+      "buildArgs": ""
     },
     "x86-64_linux": {
       "os": "linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos6_build_image",
-      "dockerFile": {
-        "openj9": "pipelines/build/dockerFiles/cuda.dockerfile"
-      },
-      "configureArgs": {
-        "openj9": "--enable-dtrace=auto",
-        "temurin": "--enable-dtrace=auto --disable-ccache",
-        "corretto": "--enable-dtrace=auto",
-        "SapMachine": "--enable-dtrace=auto",
-        "dragonwell": "--enable-dtrace=auto --enable-unlimited-crypto --with-jvm-variants=server --with-zlib=system --with-jvm-features=zgc",
-        "fast_startup": "--enable-dtrace=auto",
-        "bisheng": "--enable-dtrace=auto --with-extra-cflags=-fstack-protector-strong --with-extra-cxxflags=-fstack-protector-strong --with-jvm-variants=server --disable-warnings-as-errors"
-      },
-      "buildArgs": {
-        "temurin": "--create-source-archive --enable-sbom-strace"
-      }
+      "configureArgs": "--enable-dtrace=auto --disable-ccache",
+      "buildArgs": "--create-source-archive --enable-sbom-strace"
     },
     "x86-64_alpine-linux": {
       "os": "alpine-linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/alpine3_build_image",
-      "configureArgs": {
-        "openj9": "--enable-headless-only=yes",
-        "temurin": "--enable-headless-only=yes --disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": "--enable-sbom-strace"
-      }
+      "configureArgs": "--enable-headless-only=yes --disable-ccache",
+      "buildArgs": "--enable-sbom-strace"
     },
     "aarch64_alpine-linux": {
       "os": "alpine-linux",
       "arch": "aarch64",
       "dockerImage": "adoptopenjdk/alpine3_build_image",
-      "configureArgs": {
-        "openj9": "--enable-headless-only=yes",
-        "temurin": "--enable-headless-only=yes --disable-ccache --with-jobs=4"
-      },
-      "buildArgs": {
-        "temurin": "--enable-sbom-strace"
-      }
+      "configureArgs": "--enable-headless-only=yes --disable-ccache --with-jobs=4",
+      "buildArgs": "--enable-sbom-strace"
     },
     "x86-64_windows": {
       "os": "windows",
       "arch": "x64",
-      "dockerImage": "windows2022_build_image@sha256:0d0a3afb998c34df0277d6a5ed97c2d8d705012e6a93d358af25af638963ef6f",
+      "dockerImage": "windows2022_build_image",
       "dockerRegistry": "https://adoptium.azurecr.io",
       "dockerCredential": "bbb9fa70-a1de-4853-b564-5f02193329ac",
-      "additionalNodeLabels": {
-        "temurin": "sw.os.windows.2022&&sw.tool.vs.2022",
-        "openj9": "sw.os.windows.2012&&sw.tool.vs.2017",
-        "dragonwell": "sw.os.windows.2012"
-      },
-      "configureArgs": {
-        "temurin": "--disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": "--jvm-variant client,server --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
-      }
+      "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2022",
+      "configureArgs": "--disable-ccache",
+      "buildArgs": "--jvm-variant client,server --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
     },
     "x86-32_windows": {
       "os": "windows",
@@ -82,68 +46,43 @@
       "dockerRegistry": "https://adoptium.azurecr.io",
       "dockerCredential": "bbb9fa70-a1de-4853-b564-5f02193329ac",
       "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2022",
-      "configureArgs": {
-        "temurin": "--disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": "--jvm-variant client,server --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
-      }
+      "configureArgs": "--disable-ccache",
+      "buildArgs": "--jvm-variant client,server --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
     },
     "ppc64_aix": {
       "os": "aix",
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.xlc.13&&sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
-      "configureArgs": {
-        "temurin": "--disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": ""
-      }
+      "configureArgs": "--enable-headless-only=yes --disable-ccache",
+      "buildArgs": ""
     },
     "s390x_linux": {
       "os": "linux",
       "arch": "s390x",
-      "dockerImage": "rhel7_build_image",
-      "configureArgs": {
-        "openj9": "--enable-dtrace=auto",
-        "temurin": "--enable-dtrace=auto --disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": "--enable-sbom-strace"
-      }
+      "dockerImage": "localhost/rhel7_build_image",
+      "configureArgs": "--enable-headless-only=yes --enable-dtrace=auto --disable-ccache",
+      "buildArgs": "--enable-sbom-strace"
     },
     "sparcv9_solaris": {
       "os": "solaris",
       "arch": "sparcv9",
-      "configureArgs": {
-        "openj9": "--enable-dtrace=auto",
-        "temurin": "--enable-dtrace=auto --disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": ""
-      }
+      "configureArgs": "--enable-dtrace=auto --disable-ccache",
+      "buildArgs": ""
     },
     "ppc64le_linux": {
       "os": "linux",
       "arch": "ppc64le",
       "dockerImage": "adoptopenjdk/centos7_build_image",
-      "configureArgs": {
-        "temurin": "--enable-dtrace=auto --disable-ccache",
-        "openj9": "--enable-dtrace=auto"
-      },
-      "buildArgs": {
-        "temurin": "--enable-sbom-strace"
-      }
+      "configureArgs": "--enable-headless-only=yes --enable-dtrace=auto --disable-ccache",
+      "buildArgs": "--enable-sbom-strace"
     },
     "aarch64_mac": {
       "os": "mac",
       "arch": "aarch64",
       "additionalNodeLabels": "sw.tool.xcode.15_0_1",
       "configureArgs": "--disable-ccache",
-      "buildArgs": {
-        "temurin": ""
-      }
+      "buildArgs": ""
     },
     "arm_linux": {
       "os": "linux",
@@ -151,58 +90,24 @@
       "crossCompile": "aarch64",
       "dockerImage": "adoptopenjdk/ubuntu1604_build_image",
       "dockerArgs": "--platform linux/arm/v7",
-      "configureArgs": {
-        "openj9": "--enable-dtrace=auto",
-        "temurin": "--enable-dtrace=auto --disable-ccache --with-jobs=4"
-      },
-      "buildArgs": {
-        "temurin": ""
-      }
+      "configureArgs": "--enable-dtrace=auto --disable-ccache --with-jobs=4",
+      "buildArgs": ""
     },
     "aarch64_linux": {
       "os": "linux",
       "arch": "aarch64",
       "dockerImage": "adoptopenjdk/centos7_build_image",
-      "additionalNodeLabels": {
-        "dragonwell": "sw.tool.arm.8_2"
-      },
-      "configureArgs": {
-        "temurin": "--enable-dtrace=auto --disable-ccache --with-jobs=4",
-        "openj9": "--enable-dtrace=auto",
-        "corretto": "--enable-dtrace=auto",
-        "dragonwell": "--enable-dtrace=auto --with-extra-cflags=\"-march=armv8.2-a+crypto\" --with-extra-cxxflags=\"-march=armv8.2-a+crypto\"",
-        "bisheng": "--enable-dtrace=auto --with-extra-cflags=-fstack-protector-strong --with-extra-cxxflags=-fstack-protector-strong --with-jvm-variants=server"
-      },
-      "buildArgs": {
-        "temurin": "--enable-sbom-strace"
-      }
+      "configureArgs": "--enable-dtrace=auto --disable-ccache --with-jobs=4",
+      "buildArgs": "--enable-sbom-strace"
     },
     "riscv64_linux": {
       "os": "linux",
       "arch": "riscv64",
-      "dockerImage": {
-        "temurin": "adoptopenjdk/ubuntu2004_build_image:linux-riscv64",
-        "openj9": "adoptopenjdk/centos6_build_image",
-        "bisheng": "adoptopenjdk/centos6_build_image"
-      },
-      "dockerArgs": {
-        "temurin": "--platform linux/riscv64"
-      },
-      "crossCompile": {
-        "temurin": "qemustatic",
-        "openj9": "x64",
-        "bisheng": "x64"
-      },
-      "buildArgs": {
-        "temurin": "",
-        "openj9": "--cross-compile",
-        "bisheng": "--cross-compile --branch risc-v"
-      },
-      "configureArgs": {
-        "temurin": "--enable-headless-only=yes --enable-dtrace --disable-ccache",
-        "openj9": "--disable-ddr --openjdk-target=riscv64-unknown-linux-gnu --with-sysroot=/opt/fedora28_riscv_root",
-        "bisheng": "--openjdk-target=riscv64-unknown-linux-gnu --with-sysroot=/opt/fedora28_riscv_root --with-jvm-features=shenandoahgc"
-      }
+      "dockerImage": "adoptopenjdk/ubuntu2004_build_image:linux-riscv64",
+      "dockerArgs": "--platform linux/riscv64",
+      "crossCompile": "qemustatic",
+      "buildArgs": "",
+      "configureArgs": "--enable-headless-only=yes --enable-dtrace --disable-ccache"
     },
     "aarch64_windows": {
       "os": "windows",
@@ -212,30 +117,18 @@
       "dockerCredential": "bbb9fa70-a1de-4853-b564-5f02193329ac",
       "crossCompile": "x64",
       "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2022",
-      "configureArgs": {
-        "temurin": "--disable-ccache"
-      },
-      "buildArgs": {
-        "temurin": "--jvm-variant client,server --cross-compile --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
-      }
+      "configureArgs": "--disable-ccache",
+      "buildArgs": "--jvm-variant client,server --cross-compile --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
     }
   },
   "targetConfigurations": [
-    "x86-64_mac",
     "x86-64_linux",
     "x86-64_alpine-linux",
-    "aarch64_alpine-linux",
-    "x86-64_windows",
-    "x86-32_windows",
     "ppc64_aix",
     "s390x_linux",
-    "sparcv9_solaris",
     "ppc64le_linux",
-    "aarch64_mac",
     "arm_linux",
-    "aarch64_linux",
-    "riscv64_linux",
-    "aarch64_windows"
+    "aarch64_linux"
   ],
   "openjdkVersion": "jdk11u",
   "enabled": true
