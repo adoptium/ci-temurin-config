@@ -164,18 +164,14 @@ main() {
 	# are on the same commit), then expand buildTagPattern with it to get the
 	# exact mirror tag (e.g. "jdk8u514-b01-aarch32-20261119_adopt"), which must
 	# exist on monitorRepo.
+	# Collect all tags at the GA commit: both lightweight tags (which point
+	# directly at the commit) and annotated tags (whose peeled ^{} entry points
+	# at the commit). The GA tag and build tag may be of different kinds.
 	local tags_at_commit
 	tags_at_commit=$(echo "${all_remote_tags}" |
-		grep "${ga_commit_sha}" |
-		grep '\^{}' |
-		tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||' | sed 's|\^{}||') || true
-
-	if [ -z "${tags_at_commit}" ]; then
-		tags_at_commit=$(echo "${all_remote_tags}" |
-			grep "${ga_commit_sha}" |
-			grep -v '\^{}' |
-			tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||') || true
-	fi
+		grep "^${ga_commit_sha}" |
+		tr -s '\t ' ' ' | cut -d' ' -f2 | sed 's|refs/tags/||' | sed 's|\^{}$||' |
+		sort -u) || true
 
 	# Upstream build tag = GA tag with "-ga-" replaced by "-b<N>-"
 	# e.g. jdk8u514-ga-aarch32-20261119 -> ^jdk8u514-b[0-9]+-aarch32-20261119$
