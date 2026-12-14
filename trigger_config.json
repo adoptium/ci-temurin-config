@@ -11,7 +11,7 @@
           "version": "jdk8",
           "monitorRepo":     "https://github.com/adoptium/jdk8u.git",
           "gaTagPattern":    "^jdk8u[0-9]+-ga$",
-          "buildTagPattern": "^jdk8u[0-9]+-b[0-9]+_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
@@ -22,7 +22,7 @@
           "version": "jdk11",
           "monitorRepo":     "https://github.com/adoptium/jdk11u.git",
           "gaTagPattern":    "^jdk-11(\\.[0-9]+)*-ga$",
-          "buildTagPattern": "^jdk-11(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
@@ -32,7 +32,7 @@
           "version": "jdk17",
           "monitorRepo":     "https://github.com/adoptium/jdk17u.git",
           "gaTagPattern":    "^jdk-17(\\.[0-9]+)*-ga$",
-          "buildTagPattern": "^jdk-17(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
@@ -42,14 +42,24 @@
           "version": "jdk21",
           "monitorRepo":     "https://github.com/adoptium/jdk21u.git",
           "gaTagPattern":    "^jdk-21(\\.[0-9]+)*-ga$",
-          "buildTagPattern": "^jdk-21(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
+          "enabled": true
+        },
+        {
+          "version": "jdk25",
+          "monitorRepo":     "https://github.com/adoptium/jdk25u.git",
+          "gaTagPattern":    "^jdk-25(\\.[0-9]+)*-ga$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
+          "suppressTestingConditions": [
+            { "suppress": "TCK" }
+          ],
           "enabled": true
         },
         {
           "version": "jdk27",
           "monitorRepo":     "https://github.com/adoptium/jdk27u.git",
           "gaTagPattern":    "^jdk-27(\\.[0-9]+)*-ga$",
-          "buildTagPattern": "^jdk-27(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
@@ -59,7 +69,7 @@
           "version": "jdk28",
           "monitorRepo":     "https://github.com/adoptium/jdk.git",
           "gaTagPattern":    "^jdk-28(\\.[0-9]+)*-ga$",
-          "buildTagPattern": "^jdk-28(\\.[0-9]+)*\\+[0-9]+(\\.[0-9]+)?_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
           "suppressTestingConditions": [
             { "suppress": "TCK" }
           ],
@@ -78,7 +88,7 @@
           "version": "jdk8",
           "monitorRepo":     "https://github.com/adoptium/aarch32-jdk8u.git",
           "gaTagPattern":    "^jdk8u[0-9]+-ga-aarch32-[0-9]+$",
-          "buildTagPattern": "^jdk8u[0-9]+-b[0-9]+-aarch32-[0-9]+_adopt$",
+          "buildTagPattern": "{gaBuildTag}_adopt",
           "publishNameMap":  "s/-aarch32.*//",
           "platforms":       ["arm_linux"],
           "suppressTestingConditions": [
