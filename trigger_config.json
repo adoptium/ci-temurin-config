@@ -50,9 +50,6 @@
           "monitorRepo":     "https://github.com/adoptium/jdk25u.git",
           "gaTagPattern":    "^jdk-25(\\.[0-9]+)*-ga$",
           "buildTagPattern": "{gaBuildTag}_adopt",
-          "suppressTestingConditions": [
-            { "suppress": "TCK" }
-          ],
           "enabled": true
         },
         {
