@@ -137,7 +137,10 @@ int call(Map config) {
         String jenkinsUrl = env.JENKINS_URL ? "${env.JENKINS_URL.replaceAll('/+$', '')}/" : ''
         String encodedTag = URLEncoder.encode(tag, 'UTF-8')
         String encodedJobName = URLEncoder.encode(upstreamJobName, 'UTF-8')
-        String encodedArtifactsToCopy = URLEncoder.encode(artifactsToCopy, 'UTF-8')
+        // Use compact glob patterns (not the full file list) in the link: an explicit
+        // list makes the URL several KB long, which results in HTTP 504 from the proxy.
+        String linkArtifactsToCopy = resolveArtifactsToCopyPatterns(targetOs)
+        String encodedArtifactsToCopy = URLEncoder.encode(linkArtifactsToCopy, 'UTF-8')
         String releaseToolUrl = "${jenkinsUrl}job/build-scripts/job/release/job/refactor_openjdk_release_tool/parambuild?" +
             "DRY_RUN=false" +
             "&RELEASE=${release}" +
@@ -155,6 +158,33 @@ int call(Map config) {
 }
 
 /**
+ * Artifact file extensions to publish for the given target OS.
+ */
+List artifactExtensions(String targetOs) {
+    switch (targetOs) {
+        case 'windows':
+            return ['.zip', '.msi', '.sha256.txt', '.json', '.sig']
+        case 'mac':
+            return ['.tar.gz', '.pkg', '.sha256.txt', '.json', '.sig']
+        default: // linux and everything else
+            return ['.tar.gz', '.sha256.txt', '.json', '.sig']
+    }
+}
+
+/**
+ * Build a compact ARTIFACTS_TO_COPY value using Ant glob patterns
+ * (e.g. "build_output/linux/x64/temurin/OpenJDK*.tar.gz,...") rather than
+ * an explicit file list. Suitable for use in a URL.
+ */
+String resolveArtifactsToCopyPatterns(String targetOs) {
+    String buildOutputDir = env.BUILD_OUTPUT_DIR
+    if (!buildOutputDir) {
+        error('BUILD_OUTPUT_DIR is not set — ensure stage-constants.properties is present and loaded')
+    }
+    return artifactExtensions(targetOs).collect { String ext -> "${buildOutputDir}/OpenJDK*${ext}" }.join(',')
+}
+
+/**
  * Build the ARTIFACTS_TO_COPY value by listing artifact files in
  * INPUT_ARTIFACTS_DIR that match the OS-specific extensions.
  *
@@ -164,18 +194,7 @@ int call(Map config) {
  *         for consumption as an Ant pattern filter over the upstream artifact archive.
  */
 String resolveArtifactsToCopy(String targetOs) {
-    List extensions
-    switch (targetOs) {
-        case 'windows':
-            extensions = ['.zip', '.msi', '.sha256.txt', '.json', '.sig']
-            break
-        case 'mac':
-            extensions = ['.tar.gz', '.pkg', '.sha256.txt', '.json', '.sig']
-            break
-        default: // linux and everything else
-            extensions = ['.tar.gz', '.sha256.txt', '.json', '.sig']
-            break
-    }
+    List extensions = artifactExtensions(targetOs)
 
     String inputDir = env.INPUT_ARTIFACTS_DIR ?: env.WORKSPACE
     String buildOutputDir = env.BUILD_OUTPUT_DIR
