@@ -5,6 +5,7 @@
       "os": "mac",
       "arch": "x64",
       "additionalNodeLabels": "sw.tool.xcode.15_0_1",
+      "additionalTestLabels": "sw.os.osx.10_15_plus",
       "configureArgs": "--enable-dtrace",
       "buildArgs": "--create-jre-image"
     },
@@ -12,6 +13,7 @@
       "os": "linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos7_build_image",
+      "additionalTestLabels": "!sw.tool.glibc.2_12",
       "configureArgs": "--enable-dtrace",
       "buildArgs": "--create-source-archive --create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-11.3.0-Centos7.9.2009-b03"
     },
@@ -42,6 +44,7 @@
       "os": "aix",
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.openxl.17&&sw.os.aix.7_2",
+      "additionalTestLabels": "sw.os.aix.7_2TL5",
       "cleanWorkspaceAfterBuild": true,
       "buildArgs": "--create-jre-image"
     },

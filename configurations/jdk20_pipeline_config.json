@@ -12,6 +12,7 @@
       "os": "linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos7_build_image",
+      "additionalTestLabels": "!(centos6||rhel6)",
       "configureArgs": "--enable-dtrace",
       "buildArgs": "--create-source-archive --create-jre-image"
     },
@@ -39,6 +40,7 @@
       "os": "aix",
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.xlc.16&&sw.os.aix.7_2",
+      "additionalTestLabels": "sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
       "buildArgs": "--create-jre-image"
     },

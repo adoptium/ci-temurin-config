@@ -5,6 +5,9 @@
       "os": "mac",
       "arch": "x64",
       "additionalNodeLabels": "sw.tool.xcode.11_7",
+      "additionalTestParams": {
+        "CLOUD_PROVIDER": "gha"
+      },
       "configureArgs": "--disable-ccache",
       "buildArgs": ""
     },
@@ -12,6 +15,9 @@
       "os": "linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos6_build_image",
+      "additionalTestParams": {
+        "CLOUD_PROVIDER": "azure"
+      },
       "configureArgs": "--disable-ccache",
       "buildArgs": "--create-source-archive --enable-sbom-strace"
     },
@@ -36,6 +42,9 @@
       "dockerRegistry": "https://adoptium.azurecr.io",
       "dockerCredential": "bbb9fa70-a1de-4853-b564-5f02193329ac",
       "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2022",
+      "additionalTestParams": {
+        "CLOUD_PROVIDER": "azure"
+      },
       "configureArgs": "--disable-ccache",
       "buildArgs": "--use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
     },
@@ -53,6 +62,7 @@
       "os": "aix",
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.xlc.13&&sw.os.aix.7_2",
+      "additionalTestLabels": "sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
       "configureArgs": "--disable-headful --disable-ccache",
       "buildArgs": ""

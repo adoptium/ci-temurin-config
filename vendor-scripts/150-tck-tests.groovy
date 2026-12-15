@@ -100,28 +100,67 @@ int call(Map config) {
 
     String sdkUrl = "${buildUrl}artifact/${buildOutputDir}/${jdkFileName}"
 
+    // ── Extract additionalTestParams from config or pipeline-config.json ──────
+    Map additionalTestParams = [:]
+    if (config?.buildConfig?.ADDITIONAL_TEST_PARAMS instanceof Map) {
+        additionalTestParams = (Map) config.buildConfig.ADDITIONAL_TEST_PARAMS
+    } else if (config?.buildConfig?.additionalTestParams instanceof Map) {
+        additionalTestParams = (Map) config.buildConfig.additionalTestParams
+    } else if (env.CONFIG_FILE && fileExists(env.CONFIG_FILE)) {
+        try {
+            Map cfg = readJSON(file: env.CONFIG_FILE)
+            if (cfg?.buildConfig?.ADDITIONAL_TEST_PARAMS instanceof Map) {
+                additionalTestParams = (Map) cfg.buildConfig.ADDITIONAL_TEST_PARAMS
+            } else if (cfg?.buildConfig?.additionalTestParams instanceof Map) {
+                additionalTestParams = (Map) cfg.buildConfig.additionalTestParams
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
     // ── Log resolved parameters ───────────────────────────────────────────────
     echo '=== TCK Test Stage ==='
     echo "  JDK_VERSIONS       : ${jdkVersion}"
     echo "  BUILD_TYPE         : ${buildType}"
     echo "  PLATFORMS          : ${archOsList}"
     echo "  CUSTOMIZED_SDK_URL : ${sdkUrl}"
+    if (additionalTestParams) {
+        additionalTestParams.each { Object k, Object v ->
+            echo "  ${k} : ${v}"
+        }
+    }
 
     // ── Trigger AQA_Test_Pipeline_JCK (fire-and-forget) ──────────────────────
     try {
         String displayName = "jdk${jdkVersion} : ${scmRef} : ${buildType} : ${archOsList}"
         echo "Triggering AQA_Test_Pipeline_JCK : ${displayName}"
 
+        List jckParams = [
+            string(name: 'SDK_RESOURCE',          value: 'customized'),
+            string(name: 'CUSTOMIZED_SDK_URL',    value: sdkUrl),
+            string(name: 'JDK_VERSIONS',          value: jdkVersion),
+            string(name: 'PLATFORMS',             value: archOsList),
+            string(name: 'PIPELINE_DISPLAY_NAME', value: displayName),
+            string(name: 'BUILD_TYPE',            value: buildType),
+        ]
+
+        if (additionalTestParams) {
+            additionalTestParams.each { Object k, Object v ->
+                if (k != null && v != null) {
+                    String strVal = v.toString().trim()
+                    if (v instanceof Boolean || strVal.equalsIgnoreCase('true') || strVal.equalsIgnoreCase('false')) {
+                        boolean boolVal = (v instanceof Boolean) ? (Boolean) v : strVal.equalsIgnoreCase('true')
+                        jckParams << booleanParam(name: k.toString(), value: boolVal)
+                    } else {
+                        jckParams << string(name: k.toString(), value: strVal)
+                    }
+                }
+            }
+        }
+
         Object jckJob = build(
             job: 'AQA_Test_Pipeline_JCK',
-            parameters: [
-                string(name: 'SDK_RESOURCE',          value: 'customized'),
-                string(name: 'CUSTOMIZED_SDK_URL',    value: sdkUrl),
-                string(name: 'JDK_VERSIONS',          value: jdkVersion),
-                string(name: 'PLATFORMS',             value: archOsList),
-                string(name: 'PIPELINE_DISPLAY_NAME', value: displayName),
-                string(name: 'BUILD_TYPE',            value: buildType),
-            ],
+            parameters: jckParams,
             wait:         false,
             waitForStart: true
         )
