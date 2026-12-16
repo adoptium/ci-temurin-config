@@ -13,7 +13,8 @@
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos7_build_image",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": "--create-source-archive --create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-14.2.0-Centos7.9.2009-b01"
+      "buildArgs": "--create-source-archive --create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-14.2.0-Centos7.9.2009-b01",
+      "additionalSmokeTestLabels": "!sw.tool.glibc.2_12"
     },
     "x86-64_alpine-linux": {
       "os": "alpine-linux",
@@ -44,7 +45,8 @@
       "additionalNodeLabels": "sw.tool.openxl.17&&sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
       "configureArgs": "--enable-headless-only=yes",
-      "buildArgs": "--create-jre-image"
+      "buildArgs": "--create-jre-image",
+      "additionalSmokeTestLabels": "sw.os.aix.7_2TL5"
     },
     "s390x_linux": {
       "os": "linux",

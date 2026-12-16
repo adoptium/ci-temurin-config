@@ -112,16 +112,18 @@ int call(Map config) {
         String displayName = "jdk${jdkVersion} : ${scmRef} : ${buildType} : ${archOsList}"
         echo "Triggering AQA_Test_Pipeline_JCK : ${displayName}"
 
+        List jckParams = [
+            string(name: 'SDK_RESOURCE',          value: 'customized'),
+            string(name: 'CUSTOMIZED_SDK_URL',    value: sdkUrl),
+            string(name: 'JDK_VERSIONS',          value: jdkVersion),
+            string(name: 'PLATFORMS',             value: archOsList),
+            string(name: 'PIPELINE_DISPLAY_NAME', value: displayName),
+            string(name: 'BUILD_TYPE',            value: buildType),
+        ]
+
         Object jckJob = build(
             job: 'AQA_Test_Pipeline_JCK',
-            parameters: [
-                string(name: 'SDK_RESOURCE',          value: 'customized'),
-                string(name: 'CUSTOMIZED_SDK_URL',    value: sdkUrl),
-                string(name: 'JDK_VERSIONS',          value: jdkVersion),
-                string(name: 'PLATFORMS',             value: archOsList),
-                string(name: 'PIPELINE_DISPLAY_NAME', value: displayName),
-                string(name: 'BUILD_TYPE',            value: buildType),
-            ],
+            parameters: jckParams,
             wait:         false,
             waitForStart: true
         )

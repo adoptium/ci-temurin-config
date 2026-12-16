@@ -57,7 +57,7 @@ Read by the Jenkins Job DSL seed job to configure generated pipeline jobs. Field
 |---|---|
 | `jenkinsfilePath` | Path to the Jenkinsfile within `ci-adoptium-pipelines` (e.g. `"ci/jenkins/Jenkinsfile.declarative"`) |
 | `pipelineTimeoutHours` | Global build timeout in hours |
-| `stageAgentLabels` | Map of stageId → Jenkins agent label template. Templates may use the placeholders `{os}`, `{arch}` and `{additionalNodeLabels}` (see below) |
+| `stageAgentLabels` | Map of stageId → Jenkins agent label template. Templates may use the placeholders `{os}`, `{arch}`, `{additionalNodeLabels}` and `{additionalSmokeTestLabels}` (see below) |
 | `jobConfiguration.defaultParameters` | Default values for pipeline parameters (`VARIANT`, `CLEAN_WORKSPACE_AFTER_STAGE`, `RUN_TESTS`, `ENABLE_INSTALLERS`, `SIGN_ARTIFACTS`, `PUBLISH_ARTIFACTS`, `RUN_REPRODUCIBLE_COMPARE`) |
 | `jobConfiguration.logRotation` | Artifact and build retention policy (`daysToKeep`, `numToKeep`, `artifactDaysToKeep`, `artifactNumToKeep`) |
 
@@ -68,11 +68,13 @@ Read by the Jenkins Job DSL seed job to configure generated pipeline jobs. Field
 | `{os}` | The `sw.os.*` suffix for the platform's `os` (e.g. `linux`, `mac`) |
 | `{arch}` | The `hw.arch.*` suffix for the platform's `arch` (e.g. `x86` for `x64`, `aarch32` for `arm`) |
 | `{additionalNodeLabels}` | The platform's `additionalNodeLabels` from `jdkNN_pipeline_config.json` (e.g. `sw.tool.xcode.15_0_1`). If the platform has none, the placeholder and its adjacent `&&` are removed |
+| `{additionalSmokeTestLabels}` | The platform's `additionalSmokeTestLabels` from `jdkNN_pipeline_config.json` (e.g. `sw.os.aix.7_2`). If the platform has none, the placeholder and its adjacent `&&` are removed |
 
-`additionalNodeLabels` are only applied to stages whose template contains `{additionalNodeLabels}`. Currently only `020-build` does:
+`additionalNodeLabels` and `additionalSmokeTestLabels` are only applied to stages whose template contains the corresponding placeholder:
 
 ```json
-"020-build": "ci.role.build&&sw.os.{os}&&hw.arch.{arch}&&{additionalNodeLabels}"
+"020-build": "ci.role.build&&sw.os.{os}&&hw.arch.{arch}&&{additionalNodeLabels}",
+"130-smoke-tests": "ci.role.test&&sw.os.{os}&&hw.arch.{arch}&&{additionalSmokeTestLabels}"
 ```
 
 ### `configurations/jdkNN_pipeline_config.json`
@@ -94,6 +96,7 @@ One file per JDK version. Defines the platform build matrix for that version. To
 | `os` | string | Target OS: `linux`, `mac`, `windows`, `aix`, `alpine-linux`, `solaris` |
 | `arch` | string | Target arch: `x64`, `aarch64`, `ppc64`, `ppc64le`, `s390x`, `arm`, `riscv64`, `x86-32`, `sparcv9` |
 | `additionalNodeLabels` | string | Jenkins node label expression, added to stage agent labels via the `{additionalNodeLabels}` placeholder |
+| `additionalSmokeTestLabels` | string | Jenkins node label expression for smoke test stage, added to stage agent labels via the `{additionalSmokeTestLabels}` placeholder |
 | `dockerImage` | string | Docker image name for containerised builds |
 | `dockerRegistry` | string | Docker registry URL (e.g. `https://adoptium.azurecr.io`) |
 | `dockerCredential` | string | Jenkins credentials ID for the registry |

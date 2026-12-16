@@ -46,7 +46,8 @@
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.xlc.16&&sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
-      "buildArgs": "--create-jre-image"
+      "buildArgs": "--create-jre-image",
+      "additionalSmokeTestLabels": "sw.os.aix.7_2"
     },
     "s390x_linux": {
       "os": "linux",

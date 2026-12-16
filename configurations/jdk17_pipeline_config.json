@@ -53,7 +53,8 @@
       "additionalNodeLabels": "sw.tool.xlc.13&&sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
       "configureArgs": "--enable-headless-only=yes",
-      "buildArgs": "--create-jre-image"
+      "buildArgs": "--create-jre-image",
+      "additionalSmokeTestLabels": "sw.os.aix.7_2"
     },
     "s390x_linux": {
       "os": "linux",
