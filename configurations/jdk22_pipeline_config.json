@@ -5,17 +5,17 @@
       "os": "mac",
       "arch": "x64",
       "additionalNodeLabels": "sw.tool.xcode.15_0_1",
-      "additionalTestLabels": "sw.os.osx.10_15_plus",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": "--create-jre-image"
+      "buildArgs": "--create-jre-image",
+      "additionalSmokeTestLabels": "sw.os.osx.10_15_plus"
     },
     "x86-64_linux": {
       "os": "linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos7_build_image",
-      "additionalTestLabels": "!(centos6||rhel6)",
       "configureArgs": "--enable-dtrace",
-      "buildArgs": "--create-source-archive --create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-11.3.0-Centos7.9.2009-b03"
+      "buildArgs": "--create-source-archive --create-jre-image --enable-sbom-strace --use-adoptium-devkit gcc-11.3.0-Centos7.9.2009-b03",
+      "additionalSmokeTestLabels": "!(centos6||rhel6)"
     },
     "x86-64_alpine-linux": {
       "os": "alpine-linux",
@@ -42,9 +42,9 @@
       "os": "aix",
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.openxl.17&&sw.os.aix.7_2",
-      "additionalTestLabels": "sw.os.aix.7_2TL5",
       "cleanWorkspaceAfterBuild": true,
-      "buildArgs": "--create-jre-image"
+      "buildArgs": "--create-jre-image",
+      "additionalSmokeTestLabels": "sw.os.aix.7_2TL5"
     },
     "s390x_linux": {
       "os": "linux",

@@ -5,9 +5,6 @@
       "os": "mac",
       "arch": "x64",
       "additionalNodeLabels": "sw.tool.xcode.15_0_1",
-      "additionalTestParams": {
-        "CLOUD_PROVIDER": "gha"
-      },
       "configureArgs": "--enable-dtrace",
       "buildArgs": "--create-jre-image"
     },
@@ -15,9 +12,6 @@
       "os": "linux",
       "arch": "x64",
       "dockerImage": "adoptopenjdk/centos6_build_image",
-      "additionalTestParams": {
-        "CLOUD_PROVIDER": "azure"
-      },
       "configureArgs": "--enable-dtrace",
       "buildArgs": "--create-source-archive --create-jre-image --enable-sbom-strace"
     },
@@ -42,9 +36,6 @@
       "dockerRegistry": "https://adoptium.azurecr.io",
       "dockerCredential": "bbb9fa70-a1de-4853-b564-5f02193329ac",
       "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2022",
-      "additionalTestParams": {
-        "CLOUD_PROVIDER": "azure"
-      },
       "buildArgs": "--create-jre-image --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
     },
     "x86-32_windows": {
@@ -60,10 +51,10 @@
       "os": "aix",
       "arch": "ppc64",
       "additionalNodeLabels": "sw.tool.xlc.13&&sw.os.aix.7_2",
-      "additionalTestLabels": "sw.os.aix.7_2",
       "cleanWorkspaceAfterBuild": true,
       "configureArgs": "--enable-headless-only=yes",
-      "buildArgs": "--create-jre-image"
+      "buildArgs": "--create-jre-image",
+      "additionalSmokeTestLabels": "sw.os.aix.7_2"
     },
     "s390x_linux": {
       "os": "linux",
@@ -118,9 +109,6 @@
       "dockerCredential": "bbb9fa70-a1de-4853-b564-5f02193329ac",
       "crossCompile": "x64",
       "additionalNodeLabels": "sw.os.windows.2022&&sw.tool.vs.2022",
-      "additionalTestParams": {
-        "CLOUD_PROVIDER": "azure"
-      },
       "buildArgs": "--create-jre-image --cross-compile --use-adoptium-devkit vs2022_redist_14.40.33807_10.0.26100.1742"
     }
   },

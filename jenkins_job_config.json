@@ -15,9 +15,9 @@
     "100-digital-artifact-sign": "ci.role.worker",
     "110-verify-signing": "ci.role.worker",
     "120-validate-sbom": "ci.role.worker",
-    "130-smoke-tests": "ci.role.test&&sw.os.{os}&&hw.arch.{arch}&&{additionalTestLabels}",
-    "140-aqa-tests": "ci.role.test&&hw.arch.{arch}&&{additionalTestLabels}",
-    "150-tck-tests": "ci.role.test&&hw.arch.{arch}&&{additionalTestLabels}",
+    "130-smoke-tests": "ci.role.test&&sw.os.{os}&&hw.arch.{arch}&&{additionalSmokeTestLabels}",
+    "140-aqa-tests": "ci.role.test&&hw.arch.{arch}",
+    "150-tck-tests": "ci.role.test&&hw.arch.{arch}",
     "180-create-api-metadata": "ci.role.worker",
     "190-publish": "ci.role.worker",
     "200-reproducible-compare": "ci.role.test.repro&&sw.os.{os}&&hw.arch.{arch}"
