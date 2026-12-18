@@ -107,6 +107,6 @@
     "aarch64_linux",
     "riscv64_linux"
   ],
-  "openjdkVersion": "jdk28u",
+  "openjdkVersion": "jdk28",
   "enabled": true
 }
