@@ -87,10 +87,14 @@ int call(Map config) {
 
     // ── Find the JDK archive in INPUT_ARTIFACTS_DIR/BUILD_OUTPUT_DIR ─────────
     String extension = (targetOs == 'windows') ? 'zip' : 'tar.gz'
-    String jdkFileName = sh(
-        script: "find '${artifactsDir}' -maxdepth 1 -name 'OpenJDK*-jdk_*.${extension}' -printf '%f\\n' 2>/dev/null | head -1 || true",
+    // NOTE: avoid 'find' options that are not portable (-printf is GNU-only; -maxdepth/-mindepth
+    // are missing from AIX find). A shell glob only matches direct children and works everywhere;
+    // strip the directory in Groovy.
+    String jdkFilePath = sh(
+        script: "ls -1 '${artifactsDir}'/OpenJDK*-jdk_*.${extension} 2>/dev/null | head -1 || true",
         returnStdout: true
     ).trim()
+    String jdkFileName = jdkFilePath ? jdkFilePath.substring(jdkFilePath.lastIndexOf('/') + 1) : ''
 
     if (!jdkFileName) {
         echo "❌ 150-tck-tests: no JDK archive (OpenJDK*-jdk_*.${extension}) found in ${artifactsDir}"

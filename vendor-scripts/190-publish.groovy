@@ -204,12 +204,15 @@ String resolveArtifactsToCopy(String targetOs) {
     String artifactsDir = "${inputDir}/${buildOutputDir}"
     List artifacts = []
     extensions.each { String ext ->
+        // Use a shell glob rather than 'find': -printf is GNU-only and -maxdepth is missing
+        // from AIX find. The glob only matches direct children and works on every platform.
         String found = sh(
-            script: "find '${artifactsDir}' -maxdepth 1 -name 'OpenJDK*${ext}' -printf '%f\\n' 2>/dev/null || true",
+            script: "ls -1 '${artifactsDir}'/OpenJDK*${ext} 2>/dev/null || true",
             returnStdout: true
         ).trim()
         if (found) {
-            found.split('\n').each { String name ->
+            found.split('\n').each { String path ->
+                String name = path.substring(path.lastIndexOf('/') + 1)
                 if (name) {
                     artifacts << "${buildOutputDir}/${name}"
                 }
