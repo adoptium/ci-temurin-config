@@ -255,9 +255,22 @@ log_info "Locally built JDK unpacked"
 
 log_section "Running reproducible build comparison"
 
+# Print the first directory named jdk* found 1 or 2 levels below $1 (nothing if none).
+# Uses shell globs instead of 'find -mindepth/-maxdepth', which AIX find does not support.
+find_jdk_dir() {
+	local base="$1" entry
+	for entry in "${base}"/jdk* "${base}"/*/jdk*; do
+		if [[ -d "${entry}" ]]; then
+			echo "${entry}"
+			return 0
+		fi
+	done
+	return 0
+}
+
 log_info "Searching for JDK directories..."
-UPSTREAM_JDK_DIR=$(find "${JDK_UPSTREAM}" -mindepth 1 -maxdepth 2 -type d \( -name "jdk-*" -o -name "jdk*" \) | head -n 1)
-BUILT_JDK_DIR=$(find "${JDK_BUILT}" -mindepth 1 -maxdepth 2 -type d \( -name "jdk-*" -o -name "jdk*" \) | head -n 1)
+UPSTREAM_JDK_DIR=$(find_jdk_dir "${JDK_UPSTREAM}")
+BUILT_JDK_DIR=$(find_jdk_dir "${JDK_BUILT}")
 
 if [ -z "${UPSTREAM_JDK_DIR}" ]; then
 	log_error "Could not find unpacked upstream JDK directory in ${JDK_UPSTREAM}"
